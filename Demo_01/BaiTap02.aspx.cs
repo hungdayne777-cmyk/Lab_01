@@ -19,7 +19,7 @@ namespace Lab_01
             string hoTen = txtHoten.Text;
             string ngaySinh = DateTime.Parse(txtNgaysinh.Text).ToString("dd/MM/yyyy");
             string gioiTinh = radNam.Checked ? "Nam" : "Nữ";
-            string trinhDo = dlTrinhdo.SelectedIndex == 0 ? "" : dlTrinhdo.SelectedItem.Text ;
+            string trinhDo = dlTrinhdo.SelectedIndex == 0 ? "" : dlTrinhdo.SelectedItem.Text;
             string ngheNghiep = lbNghenghiep.SelectedIndex >= 0 ? lbNghenghiep.SelectedItem.Text : "";
             List<string> dsSoThich = new List<string>();
             foreach (ListItem item in chklSothich.Items)
@@ -28,7 +28,7 @@ namespace Lab_01
                 {
                     dsSoThich.Add(item.Text);
                 }
-             
+
             }
             string soThich = string.Join(", ", dsSoThich);
             string ketQua = "<ul>";
@@ -38,32 +38,28 @@ namespace Lab_01
             ketQua += "<li>Giới tính: <b>" + gioiTinh + "</b></li>";
             ketQua += "<li>Trình độ: <b>" + trinhDo + "</b></li>";
             ketQua += "<li>Nghề nghiệp: <b>" + ngheNghiep + "</b></li>";
-            ketQua += "<li>Sở thích: <b>" + soThich + "</b></li>";
 
-            ketQua += "</ul>";
-
-    
-            lblThongtin.Text = ketQua;
 
 
             if (fuHinh.HasFile)
             {
-                string tenFile = System.IO.Path.GetFileName(fuHinh.FileName);
-                string duongDan = Server.MapPath("~/Images/" + tenFile);
+                string tenFile = fuHinh.FileName;
+                string duongDan = Server.MapPath("~/Uploads/" + tenFile);
 
                 fuHinh.SaveAs(duongDan);
+                ketQua += string.Format("<li>Ảnh: <img src='/Uploads/{0}' </li>",tenFile);
 
-                imgHinh.Src = "~/Images/" + tenFile;
-                imgHinh.Visible = true;
-            }
-            else
-            {
-                imgHinh.Visible = false;
-            }
 
+
+            }
+            ketQua += "<li>Sở thích: <b>" + soThich + "</b></li>";
+
+            ketQua += "</ul>";
+
+
+            lblThongtin.Text = ketQua;
         }
-
-        protected void btLamlai_Click(object sender, EventArgs e)
+            protected void btLamlai_Click(object sender, EventArgs e)
         {
             lblThongtin.Text = "";
             txtHoten.Text = "";
@@ -72,7 +68,7 @@ namespace Lab_01
             dlTrinhdo.SelectedIndex = -1;
             lbNghenghiep.SelectedIndex = -1;
             chklSothich.SelectedIndex = -1;
-            imgHinh.Visible = false;
+         
         }
 
         protected void dlTrinhdo_SelectedIndexChanged(object sender, EventArgs e)
