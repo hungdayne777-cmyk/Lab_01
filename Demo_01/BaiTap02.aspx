@@ -124,7 +124,7 @@
                 <tr>
                     <td class="auto-style8"></td>
                     <td class="auto-style8">
-                        <asp:Button ID="btGui" runat="server" Text="Gửi" OnClick="btGui_Click" style="font-weight: 700; color: #FFFFFF; background-color: #FF0000; height: 26px;" />
+                        <asp:Button ID="btGui" runat="server" Text="Gửi" OnClick="btGui_Click" style="font-weight: 700; color: #FFFFFF; background-color: #FF0000; height: 26px; width: 37px;" />
                         <asp:Button ID="btLamlai" runat="server" Text="Làm Lại" style="font-weight: 700; color: #FFFFFF; background-color: #0000FF" OnClick="btLamlai_Click" />
                     </td>
                 </tr>
